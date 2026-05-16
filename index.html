@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quality Plus — Ремонт премиальной бытовой техники</title>
+    <meta name="description" content="Сервисный центр премиум-класса. Ремонт стиральных, посудомоечных и сушильных машин. Выезд мастера за 30 минут. Гарантия до 2 лет.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background: #1a1c1e;
+            --foreground: #f7f7f5;
+            --graphite: #141618;
+            --card: #222528;
+            --muted: #a8a49b;
+            --bronze: #c79a4c;
+            --border: rgba(75,78,82,0.6);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body {
+            background: var(--background);
+            color: var(--foreground);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3 { font-family: 'Montserrat', sans-serif; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+        a { color: inherit; text-decoration: none; }
+        .container { max-width: 1440px; margin: 0 auto; padding: 0 clamp(1.5rem, 5vw, 6rem); }
+        .eyebrow {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500; font-size: 0.75rem; letter-spacing: 0.3em;
+            text-transform: uppercase; color: var(--bronze); margin-bottom: 1rem;
+        }
+        .display-xl { font-size: clamp(2.5rem, 8vw, 6.5rem); line-height: 0.95; letter-spacing: -0.035em; font-weight: 700; }
+        .display-lg { font-size: clamp(2rem, 5vw, 4.5rem); line-height: 1; letter-spacing: -0.03em; font-weight: 700; }
+        .text-bronze { color: var(--bronze); }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--graphite); }
+        ::-webkit-scrollbar-thumb { background: var(--bronze); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d4a85a; }
+        @-moz-document url-prefix() {
+            * { scrollbar-width: thin; scrollbar-color: var(--bronze) var(--graphite); }
+        }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.75rem;
+            font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.95rem;
+            letter-spacing: 0.02em; padding: 1rem 2.5rem; cursor: pointer;
+            text-transform: uppercase; border: 1px solid transparent;
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-primary { background: var(--bronze); color: #141618; border-color: var(--bronze); }
+        .btn-primary:hover { background: #d4a85a; transform: translateY(-2px); box-shadow: 0 20px 60px -20px rgba(199,154,76,0.35); }
+        .btn-outline { background: transparent; color: var(--foreground); border-color: rgba(247,247,245,0.25); backdrop-filter: blur(8px); }
+        .btn-outline:hover { border-color: var(--bronze); color: var(--bronze); transform: translateY(-2px); }
+        .btn-lg { padding: 1.25rem 3rem; font-size: 1.05rem; }
+
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(199,154,76,0.55); }
+            70% { box-shadow: 0 0 0 20px rgba(199,154,76,0); }
+            100% { box-shadow: 0 0 0 0 rgba(199,154,76,0); }
+        }
+        .animate-pulse-ring { animation: pulse-ring 2.2s cubic-bezier(0.66, 0, 0, 1) infinite; }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            padding: 1.5rem 0; transition: background 0.4s;
+        }
+        .header.scrolled {
+            background: rgba(20,22,24,0.85); backdrop-filter: blur(24px);
+            padding: 1rem 0; border-bottom: 1px solid rgba(75,78,82,0.3);
+        }
+        .header .container { display: flex; align-items: center; justify-content: space-between; }
+        .logo { display: flex; align-items: center; gap: 0.75rem; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em; }
+        .logo-img { width: 36px; height: 36px; border-radius: 4px; object-fit: cover; }
+        .header-tel { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 1rem; letter-spacing: 0.01em; transition: color 0.3s; }
+        .header-tel:hover { color: var(--bronze); }
+
+        .hero {
+            position: relative; height: 100vh; min-height: 700px;
+            display: flex; align-items: center; overflow: hidden;
+            background: var(--graphite);
+        }
+        .hero-bg {
+            position: absolute; inset: 0; background-size: cover; background-position: center;
+            animation: ken-burns 18s ease-out forwards; z-index: 0;
+        }
+        @keyframes ken-burns {
+            0% { transform: scale(1.05); }
+            100% { transform: scale(1.18); }
+        }
+        .hero-overlay {
+            position: absolute; inset: 0; z-index: 1;
+            background: linear-gradient(180deg, rgba(20,22,24,0.7) 0%, transparent 40%, rgba(20,22,24,0.95) 100%);
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 900px; }
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem); color: rgba(247,247,245,0.7);
+            margin: 1.5rem 0 2.5rem; max-width: 550px; line-height: 1.5;
+        }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+        .hero-stats {
+            display: flex; flex-wrap: wrap; gap: 2.5rem; margin-top: 3rem;
+        }
+        .hero-stat {
+            border-left: 2px solid var(--bronze);
+            padding-left: 1.5rem;
+        }
+        .hero-stat-value {
+            font-family: 'Montserrat', sans-serif; font-size: 1.8rem;
+            font-weight: 700; color: var(--foreground); line-height: 1;
+        }
+        .hero-stat-label {
+            font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; letter-spacing: 0.02em;
+        }
+        .hero-scroll-indicator {
+            position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%);
+            z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+            color: rgba(247,247,245,0.5); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+        }
+        .hero-scroll-indicator span {
+            width: 1px; height: 40px;
+            background: linear-gradient(180deg, var(--bronze), transparent);
+        }
+
+        .section { padding: clamp(5rem, 12vw, 10rem) 0; }
+        .section-dark { background: var(--graphite); }
+        .section-header { text-align: center; margin-bottom: 5rem; }
+        .section-header h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
+        .section-header p {
+            max-width: 600px; margin: 1.5rem auto 0;
+            color: var(--muted); font-size: 1.05rem; line-height: 1.6;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .advantage-card {
+            background: var(--card); border: 1px solid var(--border);
+            padding: 2.5rem 2rem; transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative; overflow: hidden;
+        }
+        .advantage-card:hover {
+            transform: translateY(-8px); border-color: var(--bronze);
+            box-shadow: 0 30px 80px -20px rgba(0,0,0,0.6);
+        }
+        .advantage-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--bronze), transparent);
+            opacity: 0; transition: opacity 0.4s ease;
+        }
+        .advantage-card:hover::before { opacity: 1; }
+        .advantage-number {
+            font-family: 'Montserrat', sans-serif; font-size: 2rem; font-weight: 700;
+            color: var(--bronze); margin-bottom: 1rem; display: block;
+        }
+        .advantage-card h3 { font-size: 1.2rem; margin-bottom: 0.75rem; }
+        .advantage-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        .category-card {
+            position: relative; overflow: hidden; aspect-ratio: 4/5;
+            cursor: pointer; border: 1px solid var(--border);
+            background: var(--card);
+        }
+        .category-bg {
+            position: absolute; inset: 0; background-size: cover;
+            background-position: center; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .category-card:hover .category-bg { transform: scale(1.08); }
+        .category-overlay {
+            position: absolute; inset: 0; z-index: 1;
+            background: linear-gradient(0deg, rgba(20,22,24,0.95) 0%, rgba(20,22,24,0.3) 60%, rgba(20,22,24,0.1) 100%);
+        }
+        .category-info {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            padding: 2.5rem 2rem; z-index: 2;
+        }
+        .category-info h3 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+        .category-info .brands {
+            color: var(--muted); font-size: 0.85rem; margin-top: 0.5rem;
+        }
+        .category-info .badge {
+            color: var(--bronze); font-size: 0.85rem; margin-top: 0.75rem;
+            font-weight: 500;
+        }
+        .category-info .desc {
+            color: var(--muted); font-size: 0.9rem; line-height: 1.5;
+            opacity: 0; transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .category-card:hover .category-info .desc { opacity: 1; transform: translateY(0); }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem; position: relative;
+        }
+        .process-step { text-align: center; position: relative; }
+        .process-number {
+            font-family: 'Montserrat', sans-serif; font-size: 4rem; font-weight: 800;
+            color: rgba(199,154,76,0.15); line-height: 1; margin-bottom: -1.5rem;
+        }
+        .process-step h3 { font-size: 1.15rem; margin-bottom: 0.5rem; position: relative; z-index: 1; }
+        .process-step p { color: var(--muted); font-size: 0.9rem; }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .social-card {
+            background: var(--card); border: 1px solid var(--border);
+            padding: 3rem 2.5rem; text-align: center; transition: all 0.4s ease;
+        }
+        .social-card:hover { border-color: var(--bronze); transform: translateY(-4px); }
+        .social-icon { width: 56px; height: 56px; color: var(--bronze); margin: 0 auto 1.5rem; }
+        .social-card h3 { font-size: 1.3rem; margin-bottom: 0.75rem; }
+        .social-card p { color: var(--muted); margin-bottom: 2rem; }
+
+        .cta-section {
+            text-align: center; padding: clamp(5rem, 12vw, 8rem) 0;
+            background: var(--graphite); border-top: 1px solid var(--border);
+        }
+        .cta-section p { color: var(--muted); margin-bottom: 2.5rem; font-size: 1.1rem; }
+        .cta-phone {
+            display: inline-flex; align-items: center; gap: 0.75rem;
+            font-family: 'Montserrat', sans-serif; font-weight: 700;
+            font-size: clamp(1.5rem, 3vw, 2.2rem); color: var(--bronze);
+            padding: 1rem 2.5rem; border: 1px solid rgba(199,154,76,0.4);
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            margin-bottom: 2rem;
+        }
+        .cta-phone:hover {
+            background: rgba(199,154,76,0.08); border-color: var(--bronze);
+            transform: translateY(-2px); box-shadow: 0 20px 60px -20px rgba(199,154,76,0.35);
+        }
+        .cta-links {
+            display: flex; justify-content: center; flex-wrap: wrap;
+            gap: 1.5rem; margin-bottom: 3rem;
+        }
+        .cta-link {
+            display: flex; align-items: center; gap: 0.5rem;
+            font-weight: 500; color: var(--muted);
+            transition: color 0.3s; font-size: 0.95rem;
+        }
+        .cta-link:hover { color: var(--bronze); }
+        .footer-bottom {
+            border-top: 1px solid var(--border); padding-top: 2rem;
+            font-size: 0.85rem; color: var(--muted); text-align: center;
+        }
+
+        /* Reveal animations with staggered delays */
+        .reveal {
+            opacity: 0; transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.is-visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        @media (max-width: 768px) {
+            .header { padding: 1rem 0; }
+            .hero { min-height: 100svh; }
+            .hero-actions { flex-direction: column; }
+            .hero-actions .btn { width: 100%; justify-content: center; }
+            .hero-stats { gap: 1.5rem; }
+            .hero-stat { padding-left: 1rem; }
+            .hero-scroll-indicator { bottom: 1.5rem; }
+            .advantages-grid, .categories-grid, .social-grid { grid-template-columns: 1fr; }
+            .category-card { aspect-ratio: 3/4; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="container">
+            <a href="#" class="logo">
+                <img src="https://i.ibb.co/JFj6zcv2/logo-BP9-EGwi-H.jpg" alt="Quality Plus" class="logo-img">
+                <span>Quality Plus</span>
+            </a>
+            <a href="tel:+79771841287" class="header-tel">+7 (977) 184-12-87</a>
+        </div>
+    </header>
+
+    <section class="hero" id="hero">
+        <div class="hero-bg" style="background-image: url('https://i.ibb.co/v63nSt1z/hero-DWqtd-Mhi.jpg');"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content container">
+            <span class="eyebrow">Сервисный центр премиум-класса · С 2014 года</span>
+            <h1 class="display-xl">Точность. Надёжность.<br><span class="text-bronze">Ремонт,</span> которому доверяют.</h1>
+            <p class="hero-subtitle">Обслуживаем стиральные, посудомоечные и сушильные машины ведущих мировых брендов. Выезд мастера в течение 30 минут. Гарантия на работы — до 2 лет.</p>
+            <div class="hero-actions">
+                <a href="tel:+79771841287" class="btn btn-primary btn-lg animate-pulse-ring">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    Позвонить
+                </a>
+                <a href="https://t.me/EvaremservisRam23" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.46-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.015-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.062 3.345-.479.329-.913.489-1.302.481-.428-.009-1.252-.242-1.865-.441-.751-.244-1.349-.374-1.297-.789.027-.216.324-.437.893-.662 3.498-1.524 5.831-2.529 6.998-3.015 3.333-1.386 4.025-1.627 4.476-1.635.099-.002.321.023.465.141.119.098.152.228.168.32.016.093.036.306.02.472z"/></svg>
+                    Telegram
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-value">10+</div>
+                    <div class="hero-stat-label">лет на рынке</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">5 000+</div>
+                    <div class="hero-stat-label">успешных ремонтов</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">30 мин</div>
+                    <div class="hero-stat-label">среднее время выезда</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">2 года</div>
+                    <div class="hero-stat-label">гарантия на работы</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator" aria-hidden="true">
+            <span></span>
+            Листайте вниз
+        </div>
+    </section>
+
+    <section class="section" id="advantages">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="eyebrow">Преимущества</span>
+                <h2>Больше, чем<br>просто ремонт.</h2>
+                <p>Мы относимся к каждому вызову как к ответственному инженерному проекту: точная диагностика, оригинальные запчасти и прозрачная работа от заявки до запуска машины.</p>
+            </div>
+            <div class="advantages-grid">
+                <div class="advantage-card reveal reveal-delay-1">
+                    <span class="advantage-number">01</span>
+                    <h3>10 лет на рынке</h3>
+                    <p>Команда инженеров с многолетней практикой обслуживания премиальной техники в Москве и области.</p>
+                </div>
+                <div class="advantage-card reveal reveal-delay-2">
+                    <span class="advantage-number">02</span>
+                    <h3>Оригинальные запчасти</h3>
+                    <p>Собственный склад с оригинальными комплектующими Bosch, Siemens, Miele, LG, Samsung, Electrolux.</p>
+                </div>
+                <div class="advantage-card reveal reveal-delay-3">
+                    <span class="advantage-number">03</span>
+                    <h3>Бесплатная диагностика</h3>
+                    <p>При выполнении ремонта диагностика и выезд мастера предоставляются без оплаты.</p>
+                </div>
+                <div class="advantage-card reveal reveal-delay-4">
+                    <span class="advantage-number">04</span>
+                    <h3>Гарантия до 2 лет</h3>
+                    <p>Письменная гарантия на все виды работ и установленные детали — каждый клиент защищён договором.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-dark" id="categories">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="eyebrow">Обслуживаемая техника</span>
+                <h2>Мы знаем о вашей технике всё.</h2>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card reveal reveal-delay-1">
+                    <div class="category-bg" style="background-image: url('https://i.ibb.co/8DNK6QtP/washer-BKh-O-BOv.jpg');"></div>
+                    <div class="category-overlay"></div>
+                    <div class="category-info">
+                        <h3>Стиральные машины</h3>
+                        <p class="desc">Замена подшипников, ТЭНов, насосов, модулей управления. Восстановление барабана и амортизации.</p>
+                        <p class="brands">Bosch · Siemens · Miele · LG · Samsung · Electrolux</p>
+                        <p class="badge">Выезд за 30 минут</p>
+                    </div>
+                </div>
+                <div class="category-card reveal reveal-delay-2">
+                    <div class="category-bg" style="background-image: url('https://i.ibb.co/F4x55f7K/dishwasher-DSMqn7n-W.jpg');"></div>
+                    <div class="category-overlay"></div>
+                    <div class="category-info">
+                        <h3>Посудомоечные машины</h3>
+                        <p class="desc">Чистка и замена циркуляционных насосов, прессостатов, нагревательных элементов и форсунок.</p>
+                        <p class="brands">Bosch · Siemens · Miele · LG · Samsung · Electrolux</p>
+                        <p class="badge">Выезд за 30 минут</p>
+                    </div>
+                </div>
+                <div class="category-card reveal reveal-delay-3">
+                    <div class="category-bg" style="background-image: url('https://i.ibb.co/W4F9XPcN/dryer-d6-PFha-z.jpg');"></div>
+                    <div class="category-overlay"></div>
+                    <div class="category-info">
+                        <h3>Сушильные машины</h3>
+                        <p class="desc">Конденсационные и тепловые насосы, замена термостатов, ремней, очистка вентиляционной системы.</p>
+                        <p class="brands">Bosch · Siemens · Miele · LG · Samsung · Electrolux</p>
+                        <p class="badge">Выезд за 30 минут</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="process">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="eyebrow">Процесс работы</span>
+                <h2>Сервис, который вы заслуживаете.</h2>
+            </div>
+            <div class="process-steps reveal">
+                <div class="process-step">
+                    <div class="process-number">01</div>
+                    <h3>Заявка</h3>
+                    <p>Звонок или сообщение в Telegram. Согласуем удобное время визита мастера.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">02</div>
+                    <h3>Бесплатная диагностика</h3>
+                    <p>Мастер приедет с оборудованием, проведёт диагностику и согласует точную смету.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">03</div>
+                    <h3>Ремонт с гарантией</h3>
+                    <p>Используем оригинальные запчасти. Выдаём акт работ и гарантию до 2 лет.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-dark" id="social">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="eyebrow">О нас говорят</span>
+                <h2>Доверие, подтверждённое отзывами</h2>
+                <p>Присоединяйтесь к сотням довольных клиентов.</p>
+            </div>
+            <div class="social-grid">
+                <div class="social-card reveal reveal-delay-1">
+                    <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.46-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.015-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.062 3.345-.479.329-.913.489-1.302.481-.428-.009-1.252-.242-1.865-.441-.751-.244-1.349-.374-1.297-.789.027-.216.324-.437.893-.662 3.498-1.524 5.831-2.529 6.998-3.015 3.333-1.386 4.025-1.627 4.476-1.635.099-.002.321.023.465.141.119.098.152.228.168.32.016.093.036.306.02.472z"/></svg>
+                    <h3>Telegram-сообщество</h3>
+                    <p>Присоединяйтесь к нашему каналу. Советы, акции и обратная связь в режиме реального времени.</p>
+                    <a href="https://t.me/EvaremservisRam23" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Перейти в Telegram</a>
+                </div>
+                <div class="social-card reveal reveal-delay-2">
+                    <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    <h3>Яндекс.Карты</h3>
+                    <p>Читайте реальные отзывы и смотрите рейтинг нашего сервисного центра на Яндекс.Картах.</p>
+                    <a href="https://yandex.ru/profile/15987999957?lang=ru" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Смотреть отзывы</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="cta-section" id="footer">
+        <div class="container">
+            <h2 class="display-lg reveal">Доверьте ремонт<br>профессионалам</h2>
+            <p class="reveal">Бесплатная консультация. Выезд мастера. Гарантия качества.</p>
+            <a href="tel:+79771841287" class="cta-phone reveal animate-pulse-ring">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                +7 (977) 184-12-87
+            </a>
+            <div class="cta-links reveal">
+                <a href="https://t.me/EvaremservisRam23" target="_blank" rel="noopener noreferrer" class="cta-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.46-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.015-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.062 3.345-.479.329-.913.489-1.302.481-.428-.009-1.252-.242-1.865-.441-.751-.244-1.349-.374-1.297-.789.027-.216.324-.437.893-.662 3.498-1.524 5.831-2.529 6.998-3.015 3.333-1.386 4.025-1.627 4.476-1.635.099-.002.321.023.465.141.119.098.152.228.168.32.016.093.036.306.02.472z"/></svg>
+                    Telegram-канал
+                </a>
+                <a href="https://yandex.ru/profile/15987999957?lang=ru" target="_blank" rel="noopener noreferrer" class="cta-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    Яндекс.Карты
+                </a>
+            </div>
+            <div class="footer-bottom reveal">
+                <p>© 2024 Quality Plus. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Reveal animations on scroll with staggered support
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+
+        revealElements.forEach(el => observer.observe(el));
+
+        // Trigger initial check for elements already in view
+        window.addEventListener('load', () => {
+            revealElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight) {
+                    el.classList.add('is-visible');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
